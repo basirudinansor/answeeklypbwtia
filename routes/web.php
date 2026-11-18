@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -37,3 +38,5 @@ Route::get('berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 Route::get('/contact', function () {
     return view('contact');
 });
+
+Route::get('/datamahasiswa', [MahasiswaController::class, 'index'])->name('datamhs');
