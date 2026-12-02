@@ -3,7 +3,12 @@
 @section('content')
     <div class="container mt-4">
         <h3>Data Mahasiswa</h3>
-        <button type="button" class="btn btn-success mt-4">Tambah +</button>
+        <a href="/tambahmahasiswa" type="button" class="btn btn-success mt-4">Tambah +</a>
+        @if (session('success'))
+            <div class="alert alert-success" role="alert">
+                {{ session('success') }}
+            </div>
+        @endif
         <table class="table">
             <thead>
                 <tr>
