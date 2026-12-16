@@ -34,8 +34,8 @@
                     <td>{{ $data->nohp }}</td>
                     <td>{{ $data->foto }}</td>
                     <td>
-                        <button type="button" class="btn btn-primary">Edit</button>                         
-                        <button type="button" class="btn btn-danger">Hapus</button>
+                        <a href="/tampildata/{{ $data->id }}" type="button" class="btn btn-primary">Edit</a>                         
+                        <a href="/deletedata/{{ $data->id }}" type="button" class="btn btn-danger" onclick="return confirm('Data {{$data->nama}} akan hilang permanen, apakah anda yakin ingin menghapus?')" >Hapus</a>
                     </td>
                 </tr>  
                 <?php $no++ ?>                  

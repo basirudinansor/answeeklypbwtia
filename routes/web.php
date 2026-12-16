@@ -38,10 +38,13 @@ Route::get('berita/{slug}', [BeritaController::class, 'tampilberitatunggal']);
 Route::get('/contact', function () {
     return view('contact');
 });
-
+/// retrive
 Route::get('/mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa');
-
+/// create
 Route::get('/tambahmahasiswa', [MahasiswaController::class, 'tambahmahasiswa'])->name('tambahmahasiswa');
-
 Route::post('/insertmahasiswa', [MahasiswaController::class, 'insertmahasiswa'])->name('insertmahasiswa');
-
+/// update
+Route::get('/tampildata/{id}', [MahasiswaController::class, 'getMahasiswa'])->name('tampildata');
+Route::post('/editmahasiswa/{id}', [MahasiswaController::class, 'editmahasiswa'])->name('editmahasiswa');
+/// delete
+Route::get('/deletedata/{id}', [MahasiswaController::class, 'deletedata'])->name('deletedata');

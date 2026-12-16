@@ -28,4 +28,27 @@ class MahasiswaController extends Controller
         return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Ditambahkan!');
     }
 
+    public function getMahasiswa($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        
+        return view('tampilmahasiswa', compact('data'));
+    }
+
+    public function editmahasiswa(Request $request, $id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->update($request->all());
+
+        return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Diupdate!');
+    }
+
+    public function deletedata($id)
+    {
+        $data = Mahasiswa::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('mahasiswa')->with('success', 'Data Berhasil Dihapus!');
+    }
+
 }
